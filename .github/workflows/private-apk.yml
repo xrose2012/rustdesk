@@ -131,6 +131,11 @@ jobs:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
           export PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$PATH
+          # AGP 8: namespace 已在 build.gradle 设置，Manifest 里的旧 package 必须移除
+          sed -i 's/[[:space:]]*package="com\.carriez\.flutter_hbb"//g' \
+            ./flutter/android/app/src/main/AndroidManifest.xml \
+            ./flutter/android/app/src/debug/AndroidManifest.xml \
+            ./flutter/android/app/src/profile/AndroidManifest.xml
           sed -i "s/org.gradle.jvmargs=-Xmx1024M/org.gradle.jvmargs=-Xmx2g/g" ./flutter/android/gradle.properties
           sed -i "s/signingConfigs.release/signingConfigs.debug/g" ./flutter/android/app/build.gradle
           mkdir -p ./flutter/android/app/src/main/jniLibs/arm64-v8a
