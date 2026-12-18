@@ -1,0 +1,75 @@
+rustdesk 1.5.5-0
+f9e17816ac06bf4f54d1d8e031bbcb63f09351ec612a9fc4038617275c44f036  /usr/share/rustdesk/lib/librustdesk.so
+### nightly: control (the peer closes)
+[1797567663.95] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+TRIAL nightly-close: locked_before=no locked_after=yes | Connection closed: Peer close
+### nightly: RST (a crashed client, read and write race)
+[1797567686.38] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567692.62] RST sent, frames 17
+TRIAL nightly-rst1: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567708.17] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567714.44] RST sent, frames 17
+TRIAL nightly-rst2: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567729.95] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567736.83] RST sent, frames 17
+TRIAL nightly-rst3: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567752.67] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567758.95] RST sent, frames 16
+TRIAL nightly-rst4: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567774.49] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567780.74] RST sent, frames 16
+TRIAL nightly-rst5: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567796.22] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567802.48] RST sent, frames 16
+TRIAL nightly-rst6: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567817.86] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567824.69] RST sent, frames 17
+TRIAL nightly-rst7: locked_before=no locked_after=yes | Connection closed: Reset by the peer
+[1797567840.62] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567846.86] RST sent, frames 17
+TRIAL nightly-rst8: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567862.79] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567869.36] RST sent, frames 16
+TRIAL nightly-rst9: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+[1797567884.58] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567890.73] RST sent, frames 16
+TRIAL nightly-rst10: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+### nightly: stalled client, 4 KiB receive buffer, best quality (send timeout 12 s vs read timeout 30 s)
+[1797567905.97] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567912.10] STALL start, frames 28
+[1797567957.10] STALL end
+[1797567912.10] STALL start, frames 28
+[1797567957.10] STALL end
+TRIAL nightly-stall1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+[1797567972.58] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567978.84] STALL start, frames 29
+[1797568023.84] STALL end
+[1797567978.84] STALL start, frames 29
+[1797568023.84] STALL end
+TRIAL nightly-stall2: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+### nightly: guest link down 45 s
+[1797568039.84] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+link off 04:27:26
+link on 04:28:11
+TRIAL nightly-linkoff1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+[1797568109.35] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+link off 04:28:35
+link on 04:29:20
+TRIAL nightly-linkoff2: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+### nightly summary
+  TRIAL nightly-close: locked_before=no locked_after=yes | Connection closed: Peer close
+  TRIAL nightly-rst1: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst2: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst3: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst4: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst5: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst6: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst7: locked_before=no locked_after=yes | Connection closed: Reset by the peer
+  TRIAL nightly-rst8: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst9: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-rst10: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+  TRIAL nightly-stall1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+  TRIAL nightly-stall2: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+  TRIAL nightly-linkoff1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+  TRIAL nightly-linkoff2: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+exit=0 04:29:37

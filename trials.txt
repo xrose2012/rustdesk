@@ -1,0 +1,15 @@
+TRIAL nightly-close: locked_before=no locked_after=yes | Connection closed: Peer close
+TRIAL nightly-rst1: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst2: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst3: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst4: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst5: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst6: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst7: locked_before=no locked_after=yes | Connection closed: Reset by the peer
+TRIAL nightly-rst8: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst9: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-rst10: locked_before=no locked_after=yes | Connection closed: Connection reset by peer (os error 104)
+TRIAL nightly-stall1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+TRIAL nightly-stall2: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+TRIAL nightly-linkoff1: locked_before=no locked_after=no | Connection closed: deadline has elapsed
+TRIAL nightly-linkoff2: locked_before=no locked_after=no | Connection closed: deadline has elapsed

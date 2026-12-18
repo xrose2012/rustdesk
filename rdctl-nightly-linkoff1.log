@@ -1,0 +1,5 @@
+[1797568039.84] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797568042.84] DONE 1 login lock best
+[1797568046.04] DONE 2 pump 3
+[1797568099.57] EOF peer closed the connection
+[1797568101.50] DONE 3 close

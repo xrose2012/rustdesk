@@ -1,0 +1,6 @@
+[1797567774.49] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567777.49] DONE 1 login lock
+[1797567780.66] DONE 2 pump 3
+[1797567780.74] RST sent, frames 16
+[1797567780.75] DONE 3 rst
+[1797567788.37] DONE 4 close

@@ -1,0 +1,9 @@
+[1797567972.58] LOGIN ok Linux privacy_feature False impls None displays ['1024x768']
+[1797567975.58] DONE 1 login lock small best
+[1797567978.76] DONE 2 pump 3
+[1797567978.84] STALL start, frames 29
+[1797568023.84] STALL end
+[1797568023.84] DONE 3 stall 45
+[1797568024.25] RST sent, frames 42
+[1797568024.25] DONE 4 rst
+[1797568031.93] DONE 5 close
