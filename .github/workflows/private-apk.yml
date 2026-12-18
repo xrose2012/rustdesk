@@ -159,6 +159,9 @@ jobs:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
           ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
+          # 全局应用名：native APP_NAME 改为「家庭协助」，lang.rs 会自动替换 UI 文案里的 RustDesk
+          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("家庭协助".to_owned())/' libs/hbb_common/src/config.rs
+          grep -n 'APP_NAME' libs/hbb_common/src/config.rs | head -1
           rustup target add ${{ matrix.target }}
           cargo install cargo-ndk --version ${{ env.CARGO_NDK_VERSION }} --locked
           ./flutter/${{ matrix.script }}
