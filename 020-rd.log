@@ -1,0 +1,16 @@
+pacman=0
+(1/2) Arming ConditionNeedsUpdate...
+(2/2) Updating icon theme caches...
+active
+Running as unit: rdbuild.service; invocation ID: 05818b63ab5948238680f0c9d8e818ed
+    Updating crates.io index
+    Updating git repository `https://github.com/rustdesk-org/hwcodec`
+    Updating git submodule `https://github.com/rustdesk-org/externals.git`
+Done!
+active
+2574 /usr/bin/rustdesk --service
+2664 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+2666 /usr/share/rustdesk/rustdesk --server
+2683 /usr/share/rustdesk/rustdesk --tray
+1
+exit=0 04:20:53
