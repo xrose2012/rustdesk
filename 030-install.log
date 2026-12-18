@@ -1,0 +1,52 @@
++ source /home/runner/w/src/e2e/stuckkeys/wl/common.sh
+++ W=/home/runner/w
+++ SRC=/home/runner/w/src
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ cd /home/runner/w
++ gh run download 50092214504 -R rustdesk/rustdesk -n rustdesk-1.5.5-x86_64.deb -D /home/runner/w/deb
++ sha256sum /home/runner/w/deb/rustdesk-1.5.5-x86_64.deb
+ceaba7532b95a11e2f00f48e69f20b24e08bc58254deb9df524fcbc85e81b43e  /home/runner/w/deb/rustdesk-1.5.5-x86_64.deb
++ vmcp /home/runner/w/deb/rustdesk-1.5.5-x86_64.deb root@127.0.0.1:/root/rd.deb
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/deb/rustdesk-1.5.5-x86_64.deb root@127.0.0.1:/root/rd.deb
++ vm 'DEBIAN_FRONTEND=noninteractive apt-get install -yq /root/rd.deb > /tmp/apt-rd.log 2>&1; echo apt=$?; tail -2 /tmp/apt-rd.log'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'DEBIAN_FRONTEND=noninteractive apt-get install -yq /root/rd.deb > /tmp/apt-rd.log 2>&1; echo apt=$?; tail -2 /tmp/apt-rd.log'
+apt=0
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ vm 'for i in $(seq 1 60); do ss -ltn | grep -q 21118 && break; sleep 2; done; systemctl is-active rustdesk; ss -ltn | grep 21118'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'for i in $(seq 1 60); do ss -ltn | grep -q 21118 && break; sleep 2; done; systemctl is-active rustdesk; ss -ltn | grep 21118'
+active
++ vm 'rustdesk --option custom-rendezvous-server 127.0.0.1; rustdesk --option direct-server Y; rustdesk --option allow-drm-capture Y; rustdesk --option verification-method use-permanent-password; rustdesk --option approve-mode password; rustdesk --password e2eRDpw7'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'rustdesk --option custom-rendezvous-server 127.0.0.1; rustdesk --option direct-server Y; rustdesk --option allow-drm-capture Y; rustdesk --option verification-method use-permanent-password; rustdesk --option approve-mode password; rustdesk --password e2eRDpw7'
+Done!
++ sleep 2
++ vm 'systemctl restart rustdesk; sleep 12; systemctl is-active rustdesk; ss -ltn | grep 21118; grep -E "direct-server|drm|rendezvous|verification|approve" /root/.config/rustdesk/RustDesk2.toml'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl restart rustdesk; sleep 12; systemctl is-active rustdesk; ss -ltn | grep 21118; grep -E "direct-server|drm|rendezvous|verification|approve" /root/.config/rustdesk/RustDesk2.toml'
+active
+LISTEN 0      128                *:21118            *:*   
+rendezvous_server = 'rs-ny.rustdesk.com:21116'
+custom-rendezvous-server = '127.0.0.1'
+direct-server = 'Y'
+allow-drm-capture = 'Y'
+verification-method = 'use-permanent-password'
+approve-mode = 'password'
++ rd_procs
++ vm 'ps -eo pid,user,args | grep -E "[r]ustdesk" | sed -E "s/--password [^ ]+/--password <x>/"'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'ps -eo pid,user,args | grep -E "[r]ustdesk" | sed -E "s/--password [^ ]+/--password <x>/"'
+   9258 root     /usr/bin/rustdesk --service
+   9304 root     sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.84GJ03 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+   9306 alice    /usr/share/rustdesk/rustdesk --server
+   9313 alice    /usr/share/rustdesk/rustdesk --tray
++ vm 'mkdir -p /root/e2e'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'mkdir -p /root/e2e'
++ vmcp /home/runner/w/src/e2e/stuckkeys/case.py root@127.0.0.1:/root/e2e/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/src/e2e/stuckkeys/case.py root@127.0.0.1:/root/e2e/
++ gh api 'repos/rustdesk/rustdesk/contents/libs/base/protos/message.proto?ref=15624fb6f84f6edd4fc4b2e45f3ef13e168c4383' -H 'Accept: application/vnd.github.raw'
++ vmcp /home/runner/w/message.proto root@127.0.0.1:/root/e2e/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/message.proto root@127.0.0.1:/root/e2e/
++ vm 'cd /root/e2e && protoc --python_out=. message.proto && python3 -c "import message_pb2; print(\"pb ok\")"'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'cd /root/e2e && protoc --python_out=. message.proto && python3 -c "import message_pb2; print(\"pb ok\")"'
+pb ok
+exit=0 04:20:41
