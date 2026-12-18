@@ -1,0 +1,62 @@
++ source /home/runner/w/src/e2e/stuckkeys/wl/common.sh
+++ W=/home/runner/w
+++ SRC=/home/runner/w/src
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ cd /home/runner/w
+++ gh run list -R rustdesk/rustdesk --branch e2e/stuckkeys3 --workflow e2e-stuckkeys-linux-drm.yml --limit 1 --json databaseId --jq '.[0].databaseId'
++ RUN=50219105353
++ echo 'build run 50219105353'
+build run 50219105353
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' in_progress = completed ']'
++ sleep 30
+++ gh run view 50219105353 -R rustdesk/rustdesk --json status --jq .status
++ '[' completed = completed ']'
++ gh run view 50219105353 -R rustdesk/rustdesk --json conclusion,jobs --jq '.conclusion, (.jobs[] | "\(.name) \(.conclusion)")'
+success
+linux lib base success
+linux lib pr success
++ for v in base pr
++ rm -rf /home/runner/w/drm-base
++ gh run download 50219105353 -R rustdesk/rustdesk -n linux-drm-lib-base -D /home/runner/w/drm-base
++ sha256sum /home/runner/w/drm-base/liblibrustdesk.so
+36bc719c3f5b6da8974c0ecf6d409f060796b4a7b7ceab9523134ce7b5486314  /home/runner/w/drm-base/liblibrustdesk.so
++ vmcp /home/runner/w/drm-base/liblibrustdesk.so root@127.0.0.1:/root/drm-base.so
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/drm-base/liblibrustdesk.so root@127.0.0.1:/root/drm-base.so
++ for v in base pr
++ rm -rf /home/runner/w/drm-pr
++ gh run download 50219105353 -R rustdesk/rustdesk -n linux-drm-lib-pr -D /home/runner/w/drm-pr
++ sha256sum /home/runner/w/drm-pr/liblibrustdesk.so
+545007f263739afaea8ee57879fed2b817ebfc48d9005812b5c25111d59b5ed3  /home/runner/w/drm-pr/liblibrustdesk.so
++ vmcp /home/runner/w/drm-pr/liblibrustdesk.so root@127.0.0.1:/root/drm-pr.so
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/drm-pr/liblibrustdesk.so root@127.0.0.1:/root/drm-pr.so
+exit=0 04:26:17
