@@ -1,0 +1,82 @@
++ source /home/runner/w/src/e2e/stuckkeys/wl/common.sh
+++ W=/home/runner/w
+++ SRC=/home/runner/w/src
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ rd_procs
++ vm 'ps -eo pid,user,args | grep -E "[r]ustdesk" | sed -E "s/--password [^ ]+/--password <x>/"'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'ps -eo pid,user,args | grep -E "[r]ustdesk" | sed -E "s/--password [^ ]+/--password <x>/"'
+  11921 root     /usr/bin/rustdesk --service
+  11964 root     sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.84GJ03 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus PULSE_LATENCY_MSEC=60 PIPEWIRE_LATENCY=1024/48000 TERM=xterm-256color /usr/share/rustdesk/rustdesk --server
+  11966 alice    /usr/share/rustdesk/rustdesk --server
+  11972 alice    /usr/share/rustdesk/rustdesk --tray
++ run_case dropsecond base ''
++ vm 'systemctl is-active rustdesk; ss -ltn | grep -c 21118'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl is-active rustdesk; ss -ltn | grep -c 21118'
+active
+1
++ vm 'cd /root/e2e &&  E2E_KEYS=evdev E2E_CM_UID=$(id -u alice) RD_PW=e2eRDpw7 timeout 900 python3 case.py --case dropsecond --out /root/e2e/base-dropsecond.json'
++ echo 'case exit=0'
+case exit=0
++ vmcp root@127.0.0.1:/root/e2e/base-dropsecond.json /home/runner/w/out/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 root@127.0.0.1:/root/e2e/base-dropsecond.json /home/runner/w/out/
++ echo 'RESULT base-dropsecond:'
+RESULT base-dropsecond:
++ sed 's/^/RESULT base-dropsecond /'
++ grep -E ' (check |e2eA: socket closed|sent Close|LCtrl still)|SwitchPermission|sent LCtrl' /home/runner/w/out/base-dropsecond.txt
+RESULT base-dropsecond     4.147 check baseline: LCtrl up
+RESULT base-dropsecond     4.148 e2eA: sent LCtrl down (map mode, chr 0x25)
+RESULT base-dropsecond     5.151 check control_down: LCtrl DOWN
+RESULT base-dropsecond     5.152 e2eA: sent LCtrl up (map mode, chr 0x25)
+RESULT base-dropsecond     6.155 check control_up: LCtrl up
+RESULT base-dropsecond     6.156 e2eA: sent LCtrl down (map mode, chr 0x25)
+RESULT base-dropsecond     7.158 check held: LCtrl DOWN
+RESULT base-dropsecond     7.158 e2eA: socket closed while holding LCtrl
+RESULT base-dropsecond     9.162 check after_drop: LCtrl DOWN
+RESULT base-dropsecond    29.168 check after_drop_20s: LCtrl DOWN
+RESULT base-dropsecond   426.461 check after_long_wait: LCtrl DOWN
+RESULT base-dropsecond   431.465 check after_disconnect: LCtrl DOWN
+RESULT base-dropsecond   451.469 check after_disconnect_20s: LCtrl DOWN
++ tail -25 /home/runner/w/out/base-dropsecond.txt
+    7.288 e2eA: recv ended (OSError)
+    7.289 cm[1] <- Close
+    7.289 cm[1] socket closed
+    9.162 check after_drop: LCtrl DOWN
+   29.168 check after_drop_20s: LCtrl DOWN
+  426.461 check after_long_wait: LCtrl DOWN
+Exception in thread Thread-3 (reader):
+  427.027 cm[0] <- Close
+  427.027 cm[0] socket closed
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/e2e/case.py", line 396, in reader
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/root/e2e/case.py", line 368, in send
+    self.sock.sendall(frame(msg.SerializeToString()))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+  431.465 check after_disconnect: LCtrl DOWN
+  451.469 check after_disconnect_20s: LCtrl DOWN
++ sed -E 's/\b[0-9]{9,10}\b/<id>/g'
++ cut -c1-300
++ vm 'journalctl -u rustdesk --no-pager --since "-10min" | grep -E "Receive close|panicked|uinput|Connection (opened|closed)|Change permission|Fixed" | grep -vE "audit|register_pk" | tail -30'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'journalctl -u rustdesk --no-pager --since "-10min" | grep -E "Receive close|panicked|uinput|Connection (opened|closed)|Change permission|Fixed" | grep -vE "audit|register_pk" | tail -30'
++ cat /home/runner/w/out/journal-base-dropsecond.txt
+Dec 18 04:26:31 ubuntu rustdesk[11921]: [2026-12-18T04:26:31Z INFO  librustdesk::server::uinput::service] start uinput control service
+Dec 18 04:26:31 ubuntu rustdesk[11921]: [2026-12-18T04:26:31Z INFO  librustdesk::server::uinput::service] start uinput mouse service
+Dec 18 04:26:31 ubuntu rustdesk[11921]: [2026-12-18T04:26:31Z INFO  librustdesk::server::uinput::service] start uinput keyboard service
+Dec 18 04:26:32 ubuntu rustdesk[11921]: [2026-12-18T04:26:32Z INFO  librustdesk::ipc] Started ipc_uinput_keyboard server at path: /tmp/RustDesk-service/ipc_uinput_keyboard
+Dec 18 04:26:32 ubuntu rustdesk[11921]: [2026-12-18T04:26:32Z INFO  librustdesk::ipc] Started ipc_uinput_mouse server at path: /tmp/RustDesk-service/ipc_uinput_mouse
+Dec 18 04:26:32 ubuntu rustdesk[11921]: [2026-12-18T04:26:32Z INFO  librustdesk::ipc] Started ipc_uinput_control server at path: /tmp/RustDesk-service/ipc_uinput_control
+Dec 18 04:26:32 ubuntu rustdesk[11921]: [2026-12-18T04:26:32Z INFO  librustdesk::server::uinput::service] Create uinput mouce with rng_x: (0, 1920), rng_y: (0, 1080)
+Dec 18 04:26:50 ubuntu rustdesk[11921]: [2026-12-18T04:26:50Z INFO  librustdesk::server::uinput::service] Refresh uinput mouce with rng_x: (0, 1280), rng_y: (0, 800)
+Dec 18 04:26:57 ubuntu rustdesk[11966]: [2026-12-18T04:26:57Z INFO  librustdesk::server::connection] #1599 Connection closed: Reset by the peer
+Dec 18 04:33:56 ubuntu rustdesk[11966]: [2026-12-18T04:33:56Z INFO  librustdesk::server::connection] #1598 Connection closed: Reset by the peer
+exit=0 04:34:21

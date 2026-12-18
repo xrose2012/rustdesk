@@ -1,0 +1,46 @@
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'cd /root/e2e &&  E2E_KEYS=evdev E2E_CM_UID=$(id -u alice) RD_PW=e2eRDpw7 timeout 900 python3 case.py --case dropsecond --out /root/e2e/base-dropsecond.json'
+    0.014 fake CM listening on /tmp/RustDesk-1000/ipc_cm
+    0.018 watcher: LCtrl async state up at start
+    0.083 cm[0] server connected to the fake CM
+    0.951 e2eB: logged in (show_remote_cursor=False)
+    0.952 cm[0] <- Login peer_id=e2eB keyboard=True authorized=True
+    1.081 cm[1] server connected to the fake CM
+    1.093 e2eA: logged in (show_remote_cursor=False)
+    1.093 cm[1] <- Login peer_id=e2eA keyboard=True authorized=True
+    1.143 holder: e2eA; keyboard permission toggled for e2eA
+    4.147 check baseline: LCtrl up
+    4.148 e2eA: sent LCtrl down (map mode, chr 0x25)
+    4.155 watcher: LCtrl async state -> DOWN
+    5.151 check control_down: LCtrl DOWN
+    5.152 e2eA: sent LCtrl up (map mode, chr 0x25)
+    5.166 watcher: LCtrl async state -> up
+    6.155 check control_up: LCtrl up
+    6.156 e2eA: sent LCtrl down (map mode, chr 0x25)
+    6.167 watcher: LCtrl async state -> DOWN
+    7.158 check held: LCtrl DOWN
+    7.158 e2eA: socket closed while holding LCtrl
+    7.288 e2eA: recv ended (OSError)
+    7.289 cm[1] <- Close
+    7.289 cm[1] socket closed
+    9.162 check after_drop: LCtrl DOWN
+   29.168 check after_drop_20s: LCtrl DOWN
+  426.461 check after_long_wait: LCtrl DOWN
+Exception in thread Thread-3 (reader):
+  427.027 cm[0] <- Close
+  427.027 cm[0] socket closed
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/e2e/case.py", line 396, in reader
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/root/e2e/case.py", line 368, in send
+    self.sock.sendall(frame(msg.SerializeToString()))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+  431.465 check after_disconnect: LCtrl DOWN
+  451.469 check after_disconnect_20s: LCtrl DOWN
