@@ -1,0 +1,20 @@
+name: Private Android Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Hello
+        run: echo "Actions works. Server check:"
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Verify hardcoded values
+        run: |
+          grep "RENDEZVOUS_SERVERS" libs/hbb_common/src/config.rs
+          grep "RS_PUB_KEY" libs/hbb_common/src/config.rs | head -1
+          grep "applicationId" flutter/android/app/build.gradle
