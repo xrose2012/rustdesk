@@ -1,0 +1,71 @@
++ source /home/runner/w/src/e2e/stuckkeys/wl/common.sh
+++ W=/home/runner/w
+++ SRC=/home/runner/w/src
+++ OSPW=e2epass1
+++ RDPW=e2eRDpw7
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
++ vm 'export DEBIAN_FRONTEND=noninteractive; apt-get update -q >/dev/null; apt-get install -yq ubuntu-desktop-minimal libinput-tools python3-protobuf protobuf-compiler > /tmp/apt.log 2>&1; echo apt=$?; tail -3 /tmp/apt.log; systemctl set-default graphical.target; dpkg -l gnome-shell gdm3 mutter python3-protobuf | tail -4'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'export DEBIAN_FRONTEND=noninteractive; apt-get update -q >/dev/null; apt-get install -yq ubuntu-desktop-minimal libinput-tools python3-protobuf protobuf-compiler > /tmp/apt.log 2>&1; echo apt=$?; tail -3 /tmp/apt.log; systemctl set-default graphical.target; dpkg -l gnome-shell gdm3 mutter python3-protobuf | tail -4'
+apt=0
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/graphical.target'.
+ii  gdm3             50.3-0ubuntu0.2     amd64        GNOME Display Manager
+ii  gnome-shell      50.1-0ubuntu1.5     amd64        graphical shell for the GNOME desktop
+un  mutter           <none>              <none>       (no description available)
+ii  python3-protobuf 3.21.12-15ubuntu1.1 amd64        Python 3 bindings for protocol buffers
++ vm 'mkdir -p /etc/gdm3; printf "[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=alice\n" > /etc/gdm3/custom.conf; cat /etc/gdm3/custom.conf'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'mkdir -p /etc/gdm3; printf "[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=alice\n" > /etc/gdm3/custom.conf; cat /etc/gdm3/custom.conf'
+[daemon]
+AutomaticLoginEnable=true
+AutomaticLogin=alice
++ vm 'systemctl reboot'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'systemctl reboot'
++ sleep 20
++ wait_ssh
+++ seq 1 90
++ for i in $(seq 1 90)
++ vm true
++ return 0
++ sleep 50
++ vm_state
++ vm 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active; done'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do echo "-- $s"; loginctl show-session $s -p Name -p Class -p Type -p State -p Active; done'
+3 1000 alice seat0 6071 user          tty2 no -
+4 1000 alice -     6105 manager       -    no -
+5    0 root  -     7383 user          -    no -
+6    0 root  -     7388 manager-early -    no -
+-- 3
+Name=alice
+Type=wayland
+Class=user
+Active=yes
+State=active
+-- 4
+Name=alice
+Type=unspecified
+Class=manager
+Active=yes
+State=active
+-- 5
+Name=root
+Type=tty
+Class=user
+Active=yes
+State=active
+-- 6
+Name=root
+Type=unspecified
+Class=manager-early
+Active=yes
+State=active
++ shot 020-after-boot
++ mon 'screendump /home/runner/w/tmp.ppm'
++ echo 'screendump /home/runner/w/tmp.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 2
++ convert /home/runner/w/tmp.ppm /home/runner/w/out/020-after-boot.png
++ echo 'shot 020-after-boot'
+shot 020-after-boot
+exit=0 04:18:10
