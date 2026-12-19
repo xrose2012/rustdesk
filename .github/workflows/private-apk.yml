@@ -270,3 +270,4 @@ jobs:
           name: Private RustDesk APK
           prerelease: true
           files: ./signed-apk/rustdesk-private-arm64.apk
+# arm64-only single-ABI build
